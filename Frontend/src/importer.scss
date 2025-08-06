@@ -1,0 +1,10 @@
+// Базовые стили
+@use "./styles/reset";
+@use "./styles/typography";
+@use "./styles/variables";
+@use "./styles/global";
+
+// Компоненты
+@use "./styles/form";
+@use "./styles/alert";
+@use "./styles/button";
