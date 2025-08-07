@@ -1,0 +1,65 @@
+.profile {
+    display: flex;
+    flex-direction: column;
+    row-gap: 24px;
+    align-items: center;
+    background-color: var(--color-white);
+    box-shadow: var(--shadow);
+    max-width: 400px;
+    margin: 0 auto;
+    border-radius: 10px;
+    padding: 30px 15px;
+    font-family: var(--font-base);
+    color: var(--color-black);
+    text-align: center;
+
+    &-name {
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--color-black);
+    }
+
+    &-email {
+        font-size: 16px;
+        color: #6B7280;
+    }
+
+    &-role {
+        font-size: 14px;
+        font-weight: 500;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background-color: var(--color-info);
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: background-color var(--transition-fast);
+    }
+
+    &-logout {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: var(--color-error);
+        color: var(--color-white);
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color var(--transition-fast);
+
+        &:hover {
+            background-color: #dc2626;
+        }
+
+        &:focus {
+            outline: 2px solid var(--color-error);
+            outline-offset: 2px;
+        }
+
+        &:disabled {
+            background-color: #fca5a5;
+            cursor: not-allowed;
+        }
+    }
+}

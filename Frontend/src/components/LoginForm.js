@@ -1,9 +1,11 @@
 import { Api } from "../utils/api";
 import { Alert } from "./Alert";
+import { Form } from "./Form";
 
-export class LoginForm {
+export class LoginForm extends Form {
     constructor(parentNode) {
-        this.parentNode = parentNode;
+        super(parentNode);
+        this.action = "http://localhost:8800/api/login";
     }
 
     init() {
@@ -12,72 +14,42 @@ export class LoginForm {
     }
 
     render() {
-        const form = document.createElement("form");
-        form.method = "POST";
-        form.action = "http://localhost:8800/api/login";
-        form.className = "form";
+        const form = this.createForm(this.action);
 
-        const title = document.createElement("h2");
-        title.innerText = "Авторизация";
-        title.className = "form-title";
-
-        const emailField = this._createField("Электронная почта", "email", "Введите электронную почту", "email");
-        const passwordField = this._createField("Пароль", "password", "Введите пароль", "password");
-
-        const submitButton = document.createElement("button");
-        submitButton.className = "btn form-submit";
-        submitButton.type = "submit";
-        submitButton.innerText = "Войти"
+        const title = this.createTitle("Авторизация");
+        const nameField = this.createField("Имя пользователя", "text", "Введите имя пользователя", "name");
+        const passwordField = this.createField("Пароль", "password", "Введите пароль", "password");
+        const submitButton = this.createSubmit("Войти");
 
         form.appendChild(title);
-        form.appendChild(emailField);
+        form.appendChild(nameField);
         form.appendChild(passwordField);
         form.appendChild(submitButton);
 
         form.addEventListener("submit", async (e) => {
-            e.preventDefault();
-
-            const email = form.elements["email"].value;
-            const password = form.elements["password"].value;
-
             try {
-                const res = await Api.login({ email, password });
+                e.preventDefault();
+
+                const name = form.elements["name"].value;
+                const password = form.elements["password"].value;
+                
+                const res = await Api.login({ name, password });
                 console.log("Регистрация успешна!");
-                console.log(res);
+                window.location.href = "/src/pages/account.html";
             } catch (error) {
-                const customAlert = new Alert();
-                const description = error.response?.data?.message || "Ошибка при авторизации";
-                const title = "Ошибка";
+                const alertRender = new Alert();
                 const icon = "error";
-                const alert = customAlert.render(title, description, icon);
+                const title = "Ошибка";
+                const description = error.response?.data?.message || "Ошибка при авторизации";
+                const alert = alertRender.render(icon, title, description);
                 document.body.appendChild(alert);
 
                 setTimeout(() => {
-                    customAlert.show();
+                    alertRender.show();
                 }, 500);
             };
         });
 
         return form;
-    }
-
-    _createField(titleText, type = "text", placeholder, name) {
-        const field = document.createElement("div");
-        field.className = "form-field";
-
-        const title = document.createElement("span");
-        title.className = "form-field__title";
-        title.innerText = titleText;
-
-        const input = document.createElement("input");
-        input.className = "form-field__input";
-        input.placeholder = placeholder;
-        input.type = type;
-        input.name = name;
-
-        field.appendChild(title);
-        field.appendChild(input);
-
-        return field;
     }
 }

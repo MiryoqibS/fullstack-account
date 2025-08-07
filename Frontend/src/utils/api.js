@@ -2,6 +2,7 @@ import axios from "axios";
 
 const instance = axios.create({
     baseURL: "http://localhost:8800/api",
+    withCredentials: true,
 });
 
 export class Api {
@@ -17,7 +18,12 @@ export class Api {
     }
 
     static async getProfile() {
-        const res = await instance.post(`/getProfile`);
+        const res = await instance.get(`/getProfile`);
         return res.data;
-    };
+    }
+
+    static async logout() {
+        const res = await instance.post(`/logout`);
+        return res.data;
+    }
 }

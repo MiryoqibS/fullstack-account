@@ -5,7 +5,7 @@ export class Alert {
         this.alert = document.createElement("div");
     }
 
-    render(titleText, descriptionText, iconName = "info") {
+    render(iconName = "info", titleText, descriptionText) {
         this.alert.className = "alert hide";
 
         const title = document.createElement("h2");

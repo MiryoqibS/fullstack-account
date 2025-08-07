@@ -19,6 +19,7 @@ export const register = async (req, res) => {
         // Создание пользователя
         const user = await userService.createUser({
             name,
+            email,
             password: hashedPassword,
         });
 
@@ -63,13 +64,13 @@ export const login = async (req, res) => {
 // Получение пользователя
 export const getProfile = async (req, res) => {
     try {
-        const sessionId = req.cookie.sessionId;
+        const sessionId = req.cookies.sessionId;
 
         if (!sessionId) {
             return res.status(401).json({ message: "Не авторизован" });
         };
 
-        const session = await sessionService.getSession(sessionId);
+        const session = await sessionService.getSession(sessionId);        
 
         if (!session || session.expiresAt < Date.now()) {
             return res.status(401).json({ message: "Сессия не действительна" });
@@ -88,4 +89,28 @@ export const getProfile = async (req, res) => {
         console.log(error);
         return res.status(500).json({ message: "Ошибка сервера" });
     };
+};
+
+// Выход из аккаунта
+export const logout = async (req, res) => {
+    try {
+        const sessionId = req.cookies.sessionId;
+
+        if (!sessionId ) {
+            return res.status(401).json({ message: "Не авторизован" });
+        };
+
+        await sessionService.deleteSession(sessionId);
+
+        res.clearCookie("sessionId", {
+            httpOnly: true,
+            sameSite: "lax",
+            secure: false,
+        });
+
+        return res.status(200).json({ message: "Пользователь вышел" });
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({ message: "Ошибка сервера" });
+    }
 };
