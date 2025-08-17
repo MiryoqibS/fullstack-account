@@ -6,10 +6,11 @@ try {
 
     const app = document.getElementById("app");
 
+    const avatar = data.user.avatar;
     const name = data.user.name;
     const email = data.user.email;
     const role = data.user.role;
-    const profileElement = new Profile(app, name, email, role);
+    const profileElement = new Profile(app, avatar, name, email, role);
     profileElement.init();
     
 } catch (error) {

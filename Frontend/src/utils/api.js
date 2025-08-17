@@ -26,4 +26,32 @@ export class Api {
         const res = await instance.post(`/logout`);
         return res.data;
     }
+
+    static async uploadAvatar(formData) {
+        // console.log("test 1");
+
+        // const res = await instance.post("/profile/avatar", formData, {
+        //     withCredentials: true,
+        //     headers: {
+        //         "Content-Type": "multipart/form-data"
+        //     },
+        // });
+        // console.log("test 2");
+        // console.log(res);
+
+        // return res.data;
+
+        const res = await fetch("http://localhost:8800/api/profile/avatar", {
+            method: "POST",
+            body: formData,
+            credentials: "include" // чтобы cookie сессии/токены тоже отправлялись
+        });
+
+        if (!res.ok) {
+            const errText = await res.text();
+            throw new Error(`Ошибка ${res.status}: ${errText}`);
+        }
+
+        return await res.json();
+    }
 }

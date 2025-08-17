@@ -20,6 +20,10 @@ const UserSchema = new mongoose.Schema({
         enum: ["user", "admin"],
         default: "user",
     },
+    avatar: {
+        type: String,
+        default: "http://localhost:8800/uploads/blank-profile.webp",
+    }
 });
 
 export default mongoose.model("User", UserSchema);

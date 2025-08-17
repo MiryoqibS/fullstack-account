@@ -25,7 +25,6 @@ export const register = async (req, res) => {
 
         return res.status(201).json({ message: "Пользователь создан", user });
     } catch (error) {
-        console.log(error);
         return res.status(500).json({ message: "Ошибка сервера" });
     };
 };
@@ -56,7 +55,6 @@ export const login = async (req, res) => {
 
         return res.status(200).json({ message: "Пользователь был найден", user });
     } catch (error) {
-        console.log(error);
         return res.status(500).json({ message: "Ошибка сервера" });
     };
 };
@@ -70,7 +68,7 @@ export const getProfile = async (req, res) => {
             return res.status(401).json({ message: "Не авторизован" });
         };
 
-        const session = await sessionService.getSession(sessionId);        
+        const session = await sessionService.getSession(sessionId);
 
         if (!session || session.expiresAt < Date.now()) {
             return res.status(401).json({ message: "Сессия не действительна" });
@@ -86,7 +84,6 @@ export const getProfile = async (req, res) => {
 
         return res.status(200).json({ user: safeUser });
     } catch (error) {
-        console.log(error);
         return res.status(500).json({ message: "Ошибка сервера" });
     };
 };
@@ -96,7 +93,7 @@ export const logout = async (req, res) => {
     try {
         const sessionId = req.cookies.sessionId;
 
-        if (!sessionId ) {
+        if (!sessionId) {
             return res.status(401).json({ message: "Не авторизован" });
         };
 
@@ -110,7 +107,29 @@ export const logout = async (req, res) => {
 
         return res.status(200).json({ message: "Пользователь вышел" });
     } catch (error) {
-        console.log(error);
         return res.status(500).json({ message: "Ошибка сервера" });
     }
+};
+
+
+// Загрузка изображения профиля
+export const uploadAvatar = async (req, res) => {
+    try {
+        if (!req.file) {
+            return res.status(400).json({ message: "Изображение не загружено" });
+        };
+
+        
+        const userId = req.user._id;
+        const avatarPath = `http://localhost:8800/uploads/${req.file.filename}`;
+        const updatedUser = await userService.updateAvatar(userId, avatarPath);
+
+        return res.status(200).json({
+            message: "Фото профиля успешно обновлено",
+            avatar: avatarPath,
+            user: updatedUser,
+        });
+    } catch (error) {
+        return res.status(400).json({ message: error.message });
+    };
 };
