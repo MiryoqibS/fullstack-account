@@ -1,11 +1,14 @@
 // Базовые стили
-@use "./styles/reset";
-@use "./styles/typography";
-@use "./styles/variables";
-@use "./styles/global";
+@use "./styles/base/reset";
+@use "./styles/base/typography";
+@use "./styles/base/variables";
+@use "./styles/base/mixins";
+@use "./styles/base/utils";
+@use "./styles/base/global";
 
 // Компоненты
-@use "./styles/form";
-@use "./styles/alert";
-@use "./styles/button";
-@use "./styles/profile";
+@use "./styles/components/form";
+@use "./styles/components/alert";
+@use "./styles/components/button";
+@use "./styles/components/profile";
+@use "./styles/components/header";

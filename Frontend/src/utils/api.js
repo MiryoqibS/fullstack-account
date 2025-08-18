@@ -44,7 +44,7 @@ export class Api {
         const res = await fetch("http://localhost:8800/api/profile/avatar", {
             method: "POST",
             body: formData,
-            credentials: "include" // чтобы cookie сессии/токены тоже отправлялись
+            credentials: "include"
         });
 
         if (!res.ok) {
@@ -53,5 +53,13 @@ export class Api {
         }
 
         return await res.json();
+    }
+
+    static async updateUsername(newUsername) {
+        const res = await instance.put("/profile/update/name", {
+            name: newUsername,
+        });
+
+        return res.data;
     }
 }

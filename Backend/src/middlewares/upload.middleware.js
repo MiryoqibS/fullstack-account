@@ -5,6 +5,7 @@ import {fileURLToPath} from "url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// Хранилище для загрузок
 const storage = multer.diskStorage({
     destination(req, file, cb) {
         cb(null, path.join(__dirname, "../uploads"));
@@ -14,6 +15,7 @@ const storage = multer.diskStorage({
     },
 });
 
+// Функция фильтрации
 const fileFilter = (req, file, cb) => {
     const allowed = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
     if (allowed.includes(file.mimetype)) {
@@ -23,6 +25,7 @@ const fileFilter = (req, file, cb) => {
     };
 };
 
+// Функция для управления загрузок
 export const upload = multer({
     storage,
     fileFilter,

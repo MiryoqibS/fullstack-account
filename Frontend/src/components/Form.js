@@ -1,8 +1,4 @@
 export class Form {
-    constructor(parentNode) {
-        this.parentNode = parentNode;
-    }
-
     createForm(action, method = "POST") {
         const form = document.createElement("form");
         form.method = method;
@@ -42,7 +38,7 @@ export class Form {
 
     createSubmit(text) {
         const button = document.createElement("button");
-        button.className = "btn form-submit";
+        button.className = "button form-submit";
         button.type = "submit";
         button.innerText = text;
 

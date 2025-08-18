@@ -1,58 +1,84 @@
+import { Api } from "../utils/api";
+
 export class Header {
-    constructor(parentNode) {
-        this.parentNode = parentNode;
+    async init(parentNode) {
+        const header = await this.render();
+        parentNode.appendChild(header);
     }
 
-    init() {
-        const header = this.render();
-        this.parentNode.appendChild(header);
-    }
-
-    render() {
+    async render() {
         const header = document.createElement("header");
         header.className = "header";
 
-        const logo = this._createLogo();
-        const navbar = this._createNav();
+        const headerMain = document.createElement("div");
+        headerMain.className = "header-main container";
 
-        header.appendChild(logo);
-        header.appendChild(navbar);
+        const logo = this.createLogo();
+        const actions = await this.createActions();
+
+        headerMain.appendChild(logo);
+        headerMain.appendChild(actions);
+
+        header.appendChild(headerMain);
 
         return header;
     }
 
-    _createLogo() {
+    createLogo() {
         const logo = document.createElement("a");
         logo.className = "header-logo";
         logo.href = "/";
-        logo.innerText = "";
+
+        const logoTitle = document.createElement("h1");
+        logoTitle.innerText = "Аккаунты"
+        logo.appendChild(logoTitle);
 
         return logo;
     }
 
-    _createNav() {
-        const LINKS = [
-            {
-                title: "Авторизация",
-                link: "/src/pages/login.html",
-            },
-            {
-                title: "Регистрация",
-                link: "/src/pages/register.html",
-            },
-        ];
+    async createActions() {
+        const actions = document.createElement("div");
+        actions.className = "header-actions";
 
-        const nav = document.createElement("nav");
-        nav.className = "header-nav";
+        try {
+            const response = await Api.getProfile();
+            const user = response.user;
 
-        LINKS.forEach(({title, link}) => {
-            const navLink = document.createElement("a");
-            navLink.href = link;
-            navLink.innerText = title;
-            navLink.className = "header-nav__link";
-            nav.appendChild(navLink);
-        });
+            const profileButton = document.createElement("button");
+            profileButton.className = "header-actions__button button";
+            profileButton.onclick = () => window.location.href = "/src/pages/profile.html";
 
-        return nav;
+            const profileUsername = document.createElement("p");
+            profileUsername.innerText = user.name;
+
+            const profileAvatar = document.createElement("img");
+            profileAvatar.src = user.avatar;
+
+            profileButton.appendChild(profileUsername);
+            profileButton.appendChild(profileAvatar);
+
+            actions.appendChild(profileButton);
+        } catch (error) {
+            const LINKS = [
+                {
+                    title: "Авторизация",
+                    link: "/src/pages/login.html",
+                },
+                {
+                    title: "Регистрация",
+                    link: "/src/pages/register.html",
+                },
+            ];
+
+            LINKS.forEach(({ title, link }) => {
+                const action = document.createElement("button");
+                action.onclick = () => window.location.href = link;
+                action.innerText = title;
+                action.className = "header-actions__button button";
+                actions.appendChild(action);
+            });
+        }
+
+        return actions;
     }
 }

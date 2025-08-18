@@ -2,10 +2,13 @@
     --color-white: #FFFFFF;
     --color-black: #333333;
     --color-primary: #4c4ffa;
+    --color-primary-hover: #3f43fc;
     --color-primary-text: #FFFFFF;
 
     --color-error: #EF4444;
+    --color-error-hover: #d83232;
     --color-warning: #F59E0B;
+    --color-success: #279727;
     --color-info: #3B82F6;
 
     --border: 2px solid rgba(149, 157, 165, 0.2);
@@ -16,4 +19,7 @@
 
     --transition-slow: 0.4s;
     --transition-fast: 0.2s;
+
+    --container-width: 1200px;
+    --container-padding-x: 15px;
 }

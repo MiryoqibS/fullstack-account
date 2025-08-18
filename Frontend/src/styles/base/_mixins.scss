@@ -1,0 +1,26 @@
+@use "sass:math";
+
+// == Миксин для адаптивного текста ==
+@mixin fluid-text($min, $max) {
+    font-size: clamp(
+        #{$min}px,
+        math.div($max, 1440) * 100vw,
+        #{$max}px,
+    );
+}
+
+// == Миксин для hover эффекта (если нет курсора мыши то используется active) ==
+@mixin hover() {
+    @media all and (hover: hover) {
+        &:hover {
+            cursor: pointer;
+            @content;
+        }
+    }
+
+    @media all and (hover: none) {
+        &:active {
+            @content;
+        }
+    }
+}

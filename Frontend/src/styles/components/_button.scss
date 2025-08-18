@@ -1,0 +1,27 @@
+@use "../base/mixins" as m;
+
+.button {
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    column-gap: 10px;
+    padding: 4px 24px;
+    background-color: var(--color-primary);
+    color: var(--color-primary-text);
+    font-family: var(--font-base);
+    border-radius: 10px;
+    transition: background-color var(--transition-fast);
+
+    @include m.hover() {
+        background-color: var(--color-primary-hover);
+    }
+
+    &.cancel {
+        background-color: var(--color-error);
+
+        @include m.hover() {
+            background-color: var(--color-error-hover);
+        }
+    }
+}

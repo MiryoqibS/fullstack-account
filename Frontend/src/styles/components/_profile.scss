@@ -1,0 +1,86 @@
+@use "../base/mixins" as m;
+
+.profile {
+    margin-top: 50px;
+
+    &-main {
+        display: grid;
+        grid-template-columns: 0.5fr 2fr;
+    }
+
+    &-sidebar {
+        display: flex;
+        flex-direction: column;
+        row-gap: 24px;
+        align-items: start;
+        position: relative;
+    }
+
+
+    &-role {
+        background-color: var(--color-primary);
+        transition: background-color var(--transition-fast);
+        color: var(--color-primary-text);
+        padding: 2px 20px;
+        margin: 0 auto;
+        border-radius: 8px;
+
+        @include m.hover() {
+            background-color: var(--color-primary-hover);
+        }
+    }
+
+    &-avatar {
+        display: flex;
+        flex-direction: column;
+        row-gap: 24px;
+
+        &__image {
+            width: 100%;
+            aspect-ratio: 1/1;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    }
+
+    &-name,
+    &-email {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        row-gap: 4px;
+        position: relative;
+        width: 100%;
+
+        svg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            cursor: pointer;
+        }
+    }
+
+    &-name {
+        &__button {
+            width: 100%;
+        }
+
+        p {
+            font-weight: 600;
+            
+            span {
+                &.high {
+                    color: var(--color-success);
+                }
+
+                &.medium {
+                    color: var(--color-warning);
+                }
+
+                &.low {
+                    color: var(--color-error);
+                }
+            }
+        }
+    }
+}

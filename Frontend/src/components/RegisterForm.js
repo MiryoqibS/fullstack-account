@@ -3,14 +3,13 @@ import { Alert } from "./Alert";
 import { Form } from "./Form";
 
 export class RegisterForm extends Form {
-    constructor(parentNode) {
-        super(parentNode);
+    constructor() {
         this.action = "http://localhost:8800/api/register";
     }
 
-    init() {
+    init(parentNode) {
         const form = this.render();
-        this.parentNode.appendChild(form);
+        parentNode.appendChild(form);
     }
 
     render() {

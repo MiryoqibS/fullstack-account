@@ -1,14 +1,17 @@
 import express from "express";
-import userRoutes from "./routes/userRoutes.js";
-import cookieParser from "cookie-parser";
+
+// Middlewares
 import cors from "cors";
+import cookieParser from "cookie-parser";
+import userRoutes from "./routes/user.routes.js"
+
 import path from "path";
 import { fileURLToPath } from "url";
 
-const app = express();
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+const app = express();
 
 // Middlewares
 app.use(express.json());

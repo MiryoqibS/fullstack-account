@@ -1,0 +1,31 @@
+.header {
+    &-main {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 20px;
+    }
+
+    &-logo {
+        font-weight: 700;
+    }
+
+    &-actions {
+        display: flex;
+        align-items: center;
+        column-gap: 12px;
+
+        &__button {
+            p {
+                font-weight: 600;
+            }
+
+            img {
+                width: 32px;
+                aspect-ratio: 1/1;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+        }
+    }
+}
