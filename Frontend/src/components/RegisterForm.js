@@ -4,7 +4,7 @@ import { Form } from "./Form";
 
 export class RegisterForm extends Form {
     constructor() {
-        this.action = "http://localhost:8800/api/register";
+        this.action = "http://192.168.100.151/api/register";
     }
 
     init(parentNode) {

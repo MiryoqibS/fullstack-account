@@ -5,7 +5,7 @@ import { Form } from "./Form";
 export class LoginForm extends Form {
     constructor() {
         super()
-        this.action = "http://localhost:8800/api/login";
+        this.action = "http://192.168.100.151/api/login";
     }
 
     init(parentNode) {
@@ -35,7 +35,7 @@ export class LoginForm extends Form {
                 
                 const res = await Api.login({ name, password });
                 console.log("Регистрация успешна!");
-                window.location.href = "/src/pages/account.html";
+                window.location.href = "/src/pages/profile.html";
             } catch (error) {
                 const alertRender = new Alert();
                 const icon = "error";

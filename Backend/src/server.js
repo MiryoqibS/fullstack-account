@@ -13,10 +13,11 @@ import app from "./app.js";
 import { connectDB } from "./config/db.js";
 
 const PORT = process.env.PORT || 8800;
+const HOST = "0.0.0.0";
 
 connectDB()
     .then(() => {
-        app.listen(PORT, () => {
+        app.listen(PORT, HOST, () => {
             console.log(`Сервер запушен на порту: ${PORT}`);
         });
     });

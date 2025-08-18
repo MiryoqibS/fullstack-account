@@ -17,10 +17,26 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
-app.use(cors({
-   origin: ["http://localhost:5173"],
+
+// CORS
+const allowedOrigins = [
+   "http://localhost:5173",
+   "http://192.168.100.151:3000",
+];
+
+const corsOptions = {
+   origin: function (origin, callback) {
+      if (allowedOrigins.indexOf(origin) !== -1 || !origin) {
+         callback(null, true); 
+      } else {
+         callback(new Error("Не одобрено CORS"))
+      };
+   },
+   methods: "PUT,DELETE,POST,GET,PATCH",
    credentials: true,
-}));
+};
+
+app.use(cors(corsOptions));
 
 // Маршруты
 app.use(userRoutes);

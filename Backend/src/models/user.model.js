@@ -22,7 +22,7 @@ const UserSchema = new mongoose.Schema({
     },
     avatar: {
         type: String,
-        default: "http://localhost:8800/uploads/blank-profile.webp",
+        default: "http://192.168.100.151:8800/uploads/blank-profile.webp",
     }
 });
 

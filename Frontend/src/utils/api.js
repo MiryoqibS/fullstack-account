@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const instance = axios.create({
-    baseURL: "http://localhost:8800/api",
+    baseURL: "http://192.168.100.151:8800/api",
     withCredentials: true,
 });
 
@@ -28,31 +28,11 @@ export class Api {
     }
 
     static async uploadAvatar(formData) {
-        // console.log("test 1");
-
-        // const res = await instance.post("/profile/avatar", formData, {
-        //     withCredentials: true,
-        //     headers: {
-        //         "Content-Type": "multipart/form-data"
-        //     },
-        // });
-        // console.log("test 2");
-        // console.log(res);
-
-        // return res.data;
-
-        const res = await fetch("http://localhost:8800/api/profile/avatar", {
-            method: "POST",
-            body: formData,
-            credentials: "include"
+        const res = await instance.post("/profile/avatar", formData, {
+            withCredentials: true,
         });
 
-        if (!res.ok) {
-            const errText = await res.text();
-            throw new Error(`Ошибка ${res.status}: ${errText}`);
-        }
-
-        return await res.json();
+        return res.data;
     }
 
     static async updateUsername(newUsername) {
